@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA Planner</title>
+  <meta name="description" content="Free CGPA calculator with a target planner. Works offline; your data stays in your browser.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Σ</span>
+      <div>
+        <h1>CGPA Planner</h1>
+        <p>Know where you stand. Plan what comes next.</p>
+      </div>
+    </div>
+    <div class="scale-control">
+      <label for="scale">Grading scale</label>
+      <select id="scale">
+        <option value="10">10-point</option>
+        <option value="4">4-point</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="sem-title">
+      <div class="card-head">
+        <h2 id="sem-title">Semesters</h2>
+        <div class="actions">
+          <button type="button" class="btn primary" id="add-sem">+ Add semester</button>
+          <button type="button" class="btn ghost" id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Semester</th>
+              <th scope="col">SGPA</th>
+              <th scope="col">Credits</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="sem-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="sem-empty" hidden>No semesters yet. Add one to start.</p>
+      <div class="total-bar">
+        <span>Total credits counted</span>
+        <strong id="total-credits">0</strong>
+      </div>
+      <p class="hint">Enter SGPA exactly as on your marksheet. Press Enter in the credits box to jump to a new row.</p>
+    </section>
+
+    <div class="side">
+      <section class="card" aria-labelledby="cgpa-title">
+        <h2 id="cgpa-title">Current CGPA</h2>
+        <div class="big" id="cgpa-value" aria-live="polite">—</div>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="cgpa-fill"></div></div>
+        <p class="muted" id="cgpa-sub"></p>
+      </section>
+
+      <section class="card" aria-labelledby="plan-title">
+        <h2 id="plan-title">Target planner</h2>
+        <div class="fields">
+          <label>Goal CGPA
+            <input type="number" id="goal" min="0" step="0.01" inputmode="decimal">
+          </label>
+          <label>Remaining credits
+            <input type="number" id="remaining" min="0" step="any" inputmode="decimal">
+          </label>
+        </div>
+        <div class="result" id="req-box" data-status="idle">
+          <span>Required average SGPA</span>
+          <strong id="req-value">—</strong>
+          <p class="muted" id="req-msg"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="trend-title">
+        <h2 id="trend-title">SGPA trend</h2>
+        <ul class="trend" id="trend"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="notice" id="notice" role="status" hidden></div>
+  <footer>Your data stays in this browser. Nothing is uploaded.</footer>
+
+  <script src="js/calc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

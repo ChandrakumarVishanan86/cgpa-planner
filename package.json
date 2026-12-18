@@ -1,0 +1,10 @@
+{
+  "name": "cgpa-planner",
+  "version": "1.0.0",
+  "description": "Offline CGPA calculator with a target planner",
+  "private": true,
+  "scripts": {
+    "test": "node tests/calc.test.js"
+  },
+  "license": "MIT"
+}
